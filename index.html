@@ -276,6 +276,8 @@ h2{font-size:clamp(34px,4.4vw,52px)}
 .when b{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:26px;line-height:1.1}
 .when span{font-size:15px;color:var(--soft)}
 .addon{margin:22px 0 0;font-size:15px;color:var(--soft)}
+.custom{margin-top:24px;border:2px solid var(--line);border-radius:18px;background:var(--card);padding:20px 22px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
+.custom p{margin:0;font-size:17px;max-width:44em}
 @media(max-width:900px){.tiers{grid-template-columns:minmax(0,1fr)}.best{order:-1}}
 @media(max-width:600px){.when{grid-template-columns:minmax(0,1fr)}.when div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:12px}}
 </style>
@@ -326,6 +328,7 @@ h2{font-size:clamp(34px,4.4vw,52px)}
    <div><b>After the show</b><span>Recap, Substack feature and a results report</span></div>
   </div>
   <p class="addon">Add-ons on request: ads run from my handle (Spark Ads, Thought Leader Ads), usage rights, category exclusivity, extra reels.</p>
+  <div class="custom"><p>Based on the above, let me know which package suits you best. If there are specific deliverables you're looking for, just reply to my email and I'll share a custom package with you.</p><a class="btn book" href="#contact" data-pkg="custom package">Ask for a custom package</a></div>
  </div>
 </section>
 
@@ -370,7 +373,7 @@ h2{font-size:clamp(34px,4.4vw,52px)}
  <div class="wrap">
   <div>
    <h2>See you on the <span class="hl">CES floor</span></h2>
-   <p>Tell me your booth, your launch and which package you want. I'll reply with a plan.</p>
+   <p>Based on the above, let me know which package suits you best. Looking for specific deliverables? Reply to my email and I'll share a custom package with you.</p>
    <a class="btn book" href="#contact" data-pkg="CES coverage">Book CES coverage</a><p class="mail">Email: <b>muskan@thecherrymedia.com</b></p>
   </div>
   <div class="links">
@@ -420,7 +423,7 @@ const d=document.getElementById('bk'),m=document.getElementById('bkM'),t=documen
 const gm=document.getElementById('gm'),ol=document.getElementById('ol');
 let subj='CES 2027 partnership';
 const links=()=>{const su=encodeURIComponent(subj),b=encodeURIComponent(m.value);gm.href='https://mail.google.com/mail/?view=cm&fs=1&to='+E+'&su='+su+'&body='+b;ol.href='https://outlook.office.com/mail/deeplink/compose?to='+E+'&subject='+su+'&body='+b};
-const open=pkg=>{subj='CES 2027: '+pkg;t.textContent=pkg==='CES coverage'?'Book CES coverage':'Book: '+pkg;m.value='Hi Muskan,\n\nWe would like to book the '+pkg+' for CES 2027.\n\nBrand: \nBooth: \nWhat we are launching: \n\nThanks,\n';links();ok.textContent='';if(d.showModal)d.showModal();else d.setAttribute('open','')};
+const open=pkg=>{subj='CES 2027: '+pkg;t.textContent=pkg==='CES coverage'?'Book CES coverage':pkg==='custom package'?'Ask for a custom package':'Book: '+pkg;m.value=pkg==='custom package'?'Hi Muskan,\n\nWe would like a custom package for CES 2027.\n\nBrand: \nBooth: \nDeliverables we are looking for: \n\nThanks,\n':'Hi Muskan,\n\nWe would like to book the '+pkg+' for CES 2027.\n\nBrand: \nBooth: \nWhat we are launching: \n\nThanks,\n';links();ok.textContent='';if(d.showModal)d.showModal();else d.setAttribute('open','')};
 const copy=async(txt,label)=>{try{await navigator.clipboard.writeText(txt);ok.textContent=label+' copied.'}catch(e){ok.textContent='Copy blocked here. Select the text and copy it manually.'}};
 document.querySelectorAll('.book').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a.dataset.pkg)}));
 document.getElementById('bkX').addEventListener('click',()=>d.close?d.close():d.removeAttribute('open'));
